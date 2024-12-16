@@ -1,0 +1,8 @@
+Keyring
+: What you refer to when doing do an operation; can be referred to as a "project" or "subproject". This contains the settings about what kind of key, but is not the key itself. A keyring always has at least 1 datakey under it. This can be an asymmetric key pair or a symmetric key (based on keyring setting). Every datakey under a keyring is the same type of key, the only way to change it is to make a new keyring
+: It is recommended to use keyrings liberally to reduce attack surface area. Example: Create a keyring for every single of your clients/tenants, or create a keyring for each product you have.
+
+Datakey
+: The actual key that does the work; can be referred to as key version. When you (or auto) rotate a key, you are making a new datakey. Data can only be decrypted by the matching datakey. You can upgrade your stored data to a newer datakey without changing the actual data by rewrapping. By default, the next encryption will also upgrade to the newest datakey.
+: For data storage cost reasons, number of datakeys stored are limited to 3 in-use datakeys on the free plan (100 on paid, but can pay for longer retention). In-use means the datakey has been used for at least 1 generative operation (prevents accidentaly datakey pruning from erroneous rotations).
+: It is recommended that you updated data at rest to the new datakey after a rotation. Webhooks are included free to help
